@@ -3,18 +3,24 @@ import { useSelector, useDispatch } from 'react-redux';
 import { removeItem, updateQuantity } from './CartSlice';
 import './CartItem.css';
 
+
 const CartItem = ({ onContinueShopping }) => {
   const cart = useSelector(state => state.cart.items);
   const dispatch = useDispatch();
 
   // Calculate total amount for all products in the cart
   const calculateTotalAmount = () => {
- 
+    let total = 0;
+    cart.forEach((item) => {
+      const { quantity, cost } = item; // get this item's quantity and cost
+      total += parseFloat(cost.substring(1)) * quantity; // price × quantity
+    });
+    return total;
   };
 
   const handleContinueShopping = (e) => {
    
-  };
+      };
 
 
 
